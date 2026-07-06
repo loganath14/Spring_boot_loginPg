@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>All Users</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Registered Users</h2>
+        <p>Update your information</p>
+
+        <table border="1" width="100%">
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Username</th>
+
+                <th>Email</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            <tr th:each="user : ${users}">
+
+                <td th:text="${user.id}"></td>
+
+                <td th:text="${user.username}"></td>
+
+                <td th:text="${user.email}"></td>
+
+                <td>
+
+                    <a class="action-btn edit" th:href="@{'/edit/' + ${user.id}}">
+                        Edit
+                    </a>
+
+                    <a class="action-btn delete" th:href="@{'/delete/' + ${user.id}}"
+                        onclick="return confirm('Delete this user?')">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <br>
+
+        <a th:href="@{/}">
+            Back to Login
+        </a>
+
+    </div>
+
+</body>
+
+</html>

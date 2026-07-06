@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Edit User</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Edit User</h2>
+
+        <form th:action="@{/update}" th:object="${user}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <label>Username</label>
+
+            <input type="text" th:field="*{username}" required>
+
+            <label>Email</label>
+
+            <input type="email" th:field="*{email}" required>
+
+            <label>Password</label>
+
+            <input type="password" th:field="*{password}" required>
+
+            <button type="submit">
+
+                Update
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <a th:href="@{/users}">
+            Back
+        </a>
+
+    </div>
+
+</body>
+
+</html>
